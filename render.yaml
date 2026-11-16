@@ -1,0 +1,32 @@
+# Render "Blueprint": creates the guest house service with a permanent disk.
+# In Render: New → Blueprint → choose this GitHub repository. See README → "Put it online".
+services:
+  - type: web
+    name: guesthouse
+    runtime: docker
+    plan: starter            # a permanent disk needs a paid plan (Starter is the smallest)
+    region: frankfurt        # the Render region closest to Ethiopia
+    healthCheckPath: /healthz
+    disk:
+      name: data
+      mountPath: /var/data   # the database (bookings, logins, uploaded photos); Render backs it up daily
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: /var/data/bookings.db
+      - key: TRUST_PROXY
+        value: "true"
+      # Long random secrets, made by Render. Never share them.
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SETUP_CODE        # one-time code to create the first owner account
+        generateValue: true
+      # You fill these in (Render asks for them when you create the Blueprint):
+      - key: PUBLIC_SITE_URL   # e.g. https://www.yourguesthouse.com
+        sync: false
+      - key: ADMIN_HOST        # e.g. admin.yourguesthouse.com
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN  # from @BotFather — booking requests go to your Telegram group
+        sync: false

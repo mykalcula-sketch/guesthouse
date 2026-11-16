@@ -1,0 +1,21 @@
+{
+  "name": "guesthouse-addis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Guest house website and booking-request system for a family guest house in Addis Ababa, Ethiopia.",
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/server.ts both",
+    "start": "NODE_ENV=production node --disable-warning=ExperimentalWarning src/server.ts both",
+    "start:site": "NODE_ENV=production node --disable-warning=ExperimentalWarning src/server.ts site",
+    "start:admin": "NODE_ENV=production node --disable-warning=ExperimentalWarning src/server.ts admin",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.ts && TEST_DB=turso node --disable-warning=ExperimentalWarning --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "hash-password": "node --disable-warning=ExperimentalWarning scripts/hash-password.ts",
+    "setup-check": "node --disable-warning=ExperimentalWarning scripts/setup-check.ts",
+    "build:vercel": "node --disable-warning=ExperimentalWarning scripts/build-vercel.ts"
+  }
+}
